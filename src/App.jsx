@@ -8,6 +8,7 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [selectedMovie, setSelectedMovie] = useState(null);
+  const [detailLoading, setDetailLoading] = useState(false);
 
   useEffect(() => {
     getTrending()
@@ -15,6 +16,18 @@ function App() {
       .catch(() => setError("Gagal memuat film trending"))
       .finally(() => setLoading(false));
   }, []);
+
+  useEffect(() => {
+    const handleEscape = (e) => {
+      if (e.key === "Escape") setSelectedMovie(null);
+    };
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = selectedMovie ? "hidden" : "auto";
+  }, [selectedMovie]);
 
   const handleSearch = async (e) => {
     e.preventDefault();
@@ -33,11 +46,14 @@ function App() {
   };
 
   const handleMovieClick = async (id) => {
+    setDetailLoading(true);
     try {
       const detail = await getMovieDetail(id);
       setSelectedMovie(detail);
     } catch (err) {
       console.error(err);
+    } finally {
+      setDetailLoading(false);
     }
   };
 
@@ -62,9 +78,9 @@ function App() {
         {movies.map((movie) => (
           <div key={movie.id} onClick={() => handleMovieClick(movie.id)} className="bg-gray-900 rounded-lg overflow-hidden hover:scale-105 transition cursor-pointer shadow-lg">
             {movie.poster_path ? (
-              <img src={`https://image.tmdb.org/t/p/w342${movie.poster_path}`} alt={movie.title} className="w-full aspect-[2/3] object-cover" />
+              <img src={`https://image.tmdb.org/t/p/w342${movie.poster_path}`} alt={movie.title} className="w-full aspect-2/3 object-cover" />
             ) : (
-              <div className="w-full aspect-[2/3] bg-gray-800 flex items-center justify-center text-gray-500 text-sm">No Image</div>
+              <div className="w-full aspect-2/3 bg-gray-800 flex items-center justify-center text-gray-500 text-sm">No Image</div>
             )}
             <div className="p-3">
               <h3 className="text-sm font-semibold truncate">{movie.title}</h3>
@@ -73,6 +89,11 @@ function App() {
           </div>
         ))}
       </div>
+      {detailLoading && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <p className="text-white text-lg">Memuat detail...</p>
+        </div>
+      )}
       <MovieModal movie={selectedMovie} onClose={() => setSelectedMovie(null)} />
     </div>
   );
