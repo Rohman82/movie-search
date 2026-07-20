@@ -1,16 +1,46 @@
-# React + Vite
+# 🎬 Movie Search
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplikasi pencarian film dan menampilkan detail lengkap menggunakan TMDB API. Dibangun untuk mempraktikkan integrasi REST API, penanganan loading/error state, dan UI interaktif di React.
 
-Currently, two official plugins are available:
+**🔗 Live Demo:** [movie-search-k3vif3duk-rohman.vercel.app](https://movie-search-k3vif3duk-rohman.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Fitur
 
-## React Compiler
+- Menampilkan film trending saat halaman pertama dibuka
+- Pencarian film berdasarkan judul secara real-time
+- Modal detail film (backdrop, genre, rating, sinopsis, durasi)
+- Penanganan loading state dan error state
+- Desain responsif untuk semua ukuran layar
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tech Stack
 
-## Expanding the ESLint configuration
+- React
+- Tailwind CSS
+- TMDB REST API
+- Vite
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🚀 Menjalankan Secara Lokal
+
+```bash
+git clone https://github.com/Rohman82/movie-search.git
+cd movie-search
+npm install
+```
+
+Buat file `.env` di root folder, isi dengan API key TMDB:
+```
+VITE_TMDB_API_KEY=your_api_key_here
+```
+
+```bash
+npm run dev
+```
+
+## 📌 Yang Dipelajari
+
+Proyek ini membantu saya memahami cara kerja `fetch` dengan REST API eksternal, mengelola state asynchronous (loading, error, data), dan membangun komponen modal yang reusable.
+
+## 📬 Kontak
+
+- Email: sofairohman27@gmail.com
+- Portfolio: [portfolio-rohman.vercel.app](https://portfolio-rohman.vercel.app)
